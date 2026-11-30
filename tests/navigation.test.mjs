@@ -18,3 +18,23 @@ test('mobile CTA cannot dial placeholder numbers', () => {
   const source = read('components/MobileCtaBar.tsx');
   assert.doesNotMatch(source, /19035550000/); assert.match(source, /href="\/contact"/); assert.match(source, /safe-area-inset-bottom/);
 });
+
+test('home canonical and service social metadata are explicit', () => {
+  const home = read('app/page.tsx');
+  assert.match(home, /alternates: \{ canonical: "\/" \}/);
+  assert.match(home, /Mobile Detailing in Tyler, TX/);
+  const ceramic = read('app/services/ceramic-coatings/page.tsx');
+  assert.match(ceramic, /const canonical = "\/services\/ceramic-coatings"/);
+  assert.match(ceramic, /url: canonical/);
+  assert.match(ceramic, /mainEntity: faqs.map/);
+  assert.match(ceramic, /\.\.\.faqs.map/);
+});
+test('legacy redirect aliases are excluded from the canonical sitemap routes', () => {
+  const routes = read('lib/site.ts');
+  assert.doesNotMatch(routes, /"\/ceramic-coating"/);
+  assert.doesNotMatch(routes, /"\/fleet-detailing"/);
+  assert.match(routes, /"\/services\/ceramic-coatings"/);
+  assert.match(routes, /"\/services\/fleet-care"/);
+  assert.match(read('app/ceramic-coating/page.tsx'), /redirect\("\/services\/ceramic-coatings"\)/);
+  assert.match(read('app/fleet-detailing/page.tsx'), /redirect\("\/services\/fleet-care"\)/);
+});
