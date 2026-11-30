@@ -1,5 +1,28 @@
+import type { Metadata } from "next";
 import Hero from "@/components/Hero";
 import HomeEditorial from "@/components/HomeEditorial";
+
+const homeTitle = "A&S Detailing | Mobile Detailing in Tyler, TX";
+const homeDescription = "East Texas vehicle preservation, ceramic protection, paint enhancement, interior restoration, and concierge maintenance for owners who expect specialist care.";
+
+export const metadata: Metadata = {
+  title: homeTitle,
+  description: homeDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: "/",
+    siteName: "A&S Mobile Detail",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: homeDescription,
+  },
+};
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
