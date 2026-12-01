@@ -20,6 +20,4 @@ export const staticMarketingRoutes = [
   "/assessment",
   "/contact",
   "/mobile-detailing",
-  "/ceramic-coating",
-  "/fleet-detailing",
 ] as const;

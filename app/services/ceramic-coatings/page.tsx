@@ -4,29 +4,47 @@ import { servicePages } from "@/lib/brandPages";
 import { siteUrl } from "@/lib/site";
 
 const service = servicePages["ceramic-coatings"];
+const title = "Ceramic Coating & Protection | A&S Detailing, Tyler TX";
+const canonical = "/services/ceramic-coatings";
+const faqs = [
+  {
+    question: "How long does ceramic coating last?",
+    answer: "Longevity depends on coating tier, preparation, storage, driving habits, and maintenance cadence.",
+  },
+  {
+    question: "Should paint correction happen before ceramic coating?",
+    answer: "Correction options depend on the condition of the paint. The coating is only as good as the surface underneath.",
+  },
+] as const;
 
 export const metadata: Metadata = {
-  title: "Ceramic Protection | A&S Detailing",
+  title,
   description: service.intro,
-  alternates: { canonical: "/services/ceramic-coatings" },
+  alternates: { canonical },
+  openGraph: {
+    title,
+    description: service.intro,
+    url: canonical,
+    siteName: "A&S Mobile Detail",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: service.intro,
+  },
 };
 
 export default function CeramicCoatingsPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "How long does ceramic coating last?",
-        acceptedAnswer: { "@type": "Answer", text: "Longevity depends on coating tier, preparation, storage, driving habits, and maintenance cadence." },
-      },
-      {
-        "@type": "Question",
-        name: "Should paint correction happen before ceramic coating?",
-        acceptedAnswer: { "@type": "Answer", text: "Most vehicles benefit from correction first so the coating protects a refined finish instead of locking in haze or swirl marks." },
-      },
-    ],
+    mainEntity: faqs.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
   };
 
   const serviceSchema = {
@@ -44,7 +62,14 @@ export default function CeramicCoatingsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <BrandPage
         hero={{ eyebrow: service.eyebrow, title: service.title, intro: service.intro }}
-        blocks={service.blocks}
+        blocks={[
+          ...service.blocks,
+          ...faqs.map(({ question, answer }) => ({
+            eyebrow: "Frequently Asked Questions",
+            title: question,
+            body: answer,
+          })),
+        ]}
         feature={{ eyebrow: "Consultation CTA", title: "Protect the vehicle before Texas does damage", body: "Ceramic coating is best planned after condition, correction needs, and maintenance expectations are clear.", points: [...service.points] }}
       />
     </>
